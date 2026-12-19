@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#ffffff">
+    <title>Kalkulator Huruf Timbul 3D - CV ENKOPRINT</title>
+    <meta name="description" content="ENKOPRINT – Percetakan & Fotocopy, Kwanyar Bangkalan.">
+    
+    <meta property="og:site_name" content="ENKOPRINT">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Kalkulator Huruf Timbul 3D - CV ENKOPRINT">
+    <meta property="og:description" content="ENKOPRINT – Percetakan & Fotocopy, Kwanyar Bangkalan.">
+    
+                <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kalkulator Huruf Timbul 3D - CV ENKOPRINT">
+    <meta name="twitter:description" content="ENKOPRINT – Percetakan & Fotocopy, Kwanyar Bangkalan.">
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+    
+            <link rel="stylesheet" href="index.html">
+                <script type="module" src="https://www.rejekicetak.co.id/build/assets/app-BuG9aa18.js"></script>
+        
+    <link rel="stylesheet" href="index.html">
+    
+    <style>
+        html, body { max-width: 100vw !important; overflow-x: hidden !important; margin: 0; padding: 0; scroll-behavior: smooth; }
+        img, video, iframe { max-width: 100% !important; }
+        p, h1, h2, h3, h4, h5, h6, span, div, a { word-wrap: break-word !important; overflow-wrap: break-word !important; }
+    </style>
+
+        
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // KONSISTENSI: Aktifkan preflight agar form lebih modern
+        tailwind.config = {
+            corePlugins: { preflight: true }
+        }
+    </script>
+
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700;800&family=Young+Serif&family=DM+Sans:wght@700&family=Reem+Kufi:wght@700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* KONSISTENSI: Sembunyikan Header dan Footer Utama Khusus di Halaman Ini */
+        .header-wrapper,
+        header,
+        footer,
+        .footer,
+        .topbar,
+        .middlebar,
+        .navbar {
+            display: none !important;
+        }
+
+        /* Base Styling untuk Area Kalkulator */
+        .calc-wrapper {
+            background-color: #f8fafc;
+            -webkit-user-select: none;
+            user-select: none;
+            padding-bottom: 80px;
+            min-height: 100vh;
+        }
+
+        #canvas-wrapper {
+            position: relative;
+            width: 100%;
+            height: 50vh;
+            min-height: 400px;
+            background: linear-gradient(to bottom, #1e293b 0%, #334155 100%);
+            border-bottom: 4px solid var(--color-primary, #ff5e15);
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        #canvas-container {
+            width: 100%;
+            height: 100%;
+            outline: none;
+            touch-action: none;
+        }
+
+        .radio-card:checked+div {
+            border-color: var(--color-primary, #1e3a8a);
+            background-color: #fff8f5;
+            color: var(--color-primary, #1e3a8a);
+        }
+
+        .sub-option-btn.active {
+            background-color: var(--color-primary, #1e3a8a);
+            color: white;
+            border-color: var(--color-primary, #1e3a8a);
+        }
+
+        .font-roboto {
+            font-family: 'Roboto Condensed', sans-serif;
+        }
+
+        .font-young {
+            font-family: 'Young Serif', serif;
+        }
+
+        .font-sans-bold {
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .font-reem {
+            font-family: 'Reem Kufi', sans-serif;
+        }
+
+        input[type="text"] {
+            transition: font-family 0.3s ease;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        /* Mengembalikan style dasar form jika diperlukan */
+        .calc-wrapper input,
+        .calc-wrapper select {
+            border: 1px solid #d1d5db;
+            outline: none;
+        }
+
+        .calc-wrapper input:focus,
+        .calc-wrapper select:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+        }
+
+        .mobile-bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #e5e7eb;
+            padding: 12px 16px;
+            z-index: 100;
+            box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .mobile-bottom-bar {
+                display: none;
+            }
+
+            .calc-wrapper {
+                padding-bottom: 0;
+            }
+        }
+    </style>
+    
+            <link rel="canonical" href="kalkulator-huruf.html">
+        
+    
+    
+        
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZEPYBM6YVP"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-ZEPYBM6YVP');
+    </script>
+</head>
+<body class="">
+    
+
+                        <header class="header-wrapper">
+    
+    <div class="topbar">
+        <div class="container topbar__inner">
+            <div class="topbar__left">
+                <div class="topbar__item">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    <span>Bangkalan Jawa Timur</span>
+                </div>
+                <div class="topbar__item">
+                    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    <span><a href="index.html" class="__cf_email__" data-cfemail="c1b3a4aba4aaa8a2a4b5a0aa81a6aca0a8adefa2aeac">[email&#160;protected]</a></span>
+                </div>
+            </div>
+            <div class="topbar__right">
+                <a href="kalkulator-huruf.html#">Tokopedia</a>
+                <a href="kalkulator-huruf.html#">Shopee</a>
+                <a href="kalkulator-huruf.html#">Alamat Kami</a>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="middlebar">
+        <div class="container middlebar__inner">
+            
+            <div class="middlebar__brand">
+                <a href="index.html" class="middlebar__logo">
+                    
+                </a>
+                <div class="middlebar__socials">
+                    <a href="https://www.facebook.com/share/1E59HzXEfN/" target="_blank" aria-label="Facebook">
+                        
+                    </a>
+                    <a href="https://maps.app.goo.gl/ewB8p28PH7GnFRfo7" target="_blank" aria-label="YouTube">
+                        
+                    </a>
+                    <a href="https://www.instagram.com/enko_print" target="_blank" aria-label="Instagram">
+                        
+                    </a>
+                    <a href="https://www.tiktok.com/@enkoprint01" target="_blank" aria-label="TikTok">
+                        
+                    </a>
+                </div>
+            </div>
+
+            
+            <div class="middlebar__contact">
+                <div class="phone-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                </div>
+                <div class="phone-details">
+                    <span class="phone-label">Phone Services</span>
+                    <span class="phone-number">+62 878-5560-4896</span>
+                    <span class="phone-number">+62 331-411-319</span>
+                </div>
+            </div>
+
+            
+            <div class="middlebar__search" id="btn-open-search" style="cursor: pointer;">
+                <span class="search-text">PENCARIAN</span>
+                <button class="search-btn" aria-label="Cari">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="navbar">
+        <div class="container navbar__inner">
+            <nav class="navbar__nav">
+                <a href="index.html" class="navbar__link ">Beranda</a>
+                <a href="index.html#tentang" class="navbar__link ">Profil Kami</a>
+
+                <div class="navbar__dropdown">
+                    <a href="cetak-cepat.html" class="navbar__link ">Layanan Percetakan <span class="arrow">▾</span></a>
+                    <div class="dropdown-content">
+                        <a href="cetak-cepat.html">Map Ijazah & Map Raport</a>
+                        <a href="cetak-cepat.html">Kartu Nama</a>
+                        <a href="cetak-cepat.html">Brosur & Flyer</a>
+                        <a href="cetak-cepat.html">Nota NCR</a>
+                        <a href="cetak-cepat.html">Cetak Kalender</a>
+                    </div>
+                </div>
+
+                <div class="navbar__dropdown">
+                    <a href="kalkulator-huruf.html#" class="navbar__link">Musab Fabrikasi <span class="arrow">▾</span></a>
+                    <div class="dropdown-content">
+                        <a href="index.html#layanan">Advertising</a><a href="index.html#layanan">Konstruksi</a><a href="index.html#layanan">Mesin Tepat Guna</a>
+                    </div>
+                </div>
+
+                <div class="navbar__dropdown">
+                    <a href="kalkulator-huruf.html#" class="navbar__link">Aplikasi & Tools <span class="arrow">▾</span></a>
+                    <div class="dropdown-content">
+                        <a href="alat-numerator.html">Alat Numerator</a>
+                        <a href="alat-cetak-foto.html">Alat Cetak Foto</a>
+                        <a href="kalkulator-huruf.html">Kalkulator Huruf</a>
+                    </div>
+                </div>
+            </nav>
+
+            <a href="https://wa.me/6287855604896" class="navbar__cta">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                <span>Hubungi Kami</span>
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+        </div>
+    </div>
+</header>
+
+<div id="search-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.95); z-index: 99999; display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); backdrop-filter: blur(5px);">
+    
+    <button id="btn-close-search" style="position: absolute; top: 30px; right: 40px; background: transparent; border: none; cursor: pointer; transition: 0.3s; z-index: 100000; padding: 10px;" onmouseover="this.querySelector('svg').style.stroke='#ea580c'; this.style.transform='rotate(90deg)'" onmouseout="this.querySelector('svg').style.stroke='#cbd5e1'; this.style.transform='rotate(0deg)'">
+        <svg width="45" height="45" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+
+    <form action="blog.html" method="GET" id="search-form-container" style="width: 80%; max-width: 700px; position: relative; transform: translateY(-50px); transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); opacity: 0;">
+        <p style="color: #ea580c; font-weight: bold; margin-bottom: 10px; font-size: 14px; text-transform: uppercase; letter-spacing: 2px;">Apa yang Anda butuhkan?</p>
+        <div style="position: relative;">
+            <input type="text" name="search" id="search-input-overlay" placeholder="Ketik kata kunci... (misal: Map Ijazah)" autocomplete="off" style="width: 100%; padding: 20px 60px 20px 0; background: transparent; border: none; border-bottom: 2px solid #334155; color: white; font-size: 32px; outline: none; transition: 0.3s;" onfocus="this.style.borderBottomColor='#ea580c'" onblur="this.style.borderBottomColor='#334155'">
+            <button type="submit" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: #ea580c; font-size: 28px; cursor: pointer; transition: 0.2s;" onmouseover="this.style.transform='translateY(-50%) scale(1.1)'" onmouseout="this.style.transform='translateY(-50%) scale(1)'">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const btnOpen = document.getElementById('btn-open-search');
+        const btnClose = document.getElementById('btn-close-search');
+        const overlay = document.getElementById('search-overlay');
+        const formContainer = document.getElementById('search-form-container');
+        const inputSearch = document.getElementById('search-input-overlay');
+
+        // Fungsi Buka Layar
+        if(btnOpen) {
+            btnOpen.addEventListener('click', function(e) {
+                e.preventDefault();
+                overlay.style.opacity = '1';
+                overlay.style.visibility = 'visible';
+                
+                // Animasi Form Turun
+                setTimeout(() => {
+                    formContainer.style.transform = 'translateY(0)';
+                    formContainer.style.opacity = '1';
+                    inputSearch.focus();
+                }, 100);
+            });
+        }
+
+        // Fungsi Tutup Layar
+        const closeSearch = function(e) {
+            if(e) e.preventDefault();
+            formContainer.style.transform = 'translateY(-50px)';
+            formContainer.style.opacity = '0';
+            
+            setTimeout(() => {
+                overlay.style.opacity = '0';
+                overlay.style.visibility = 'hidden';
+                inputSearch.value = ''; // Kosongkan input saat ditutup
+            }, 300);
+        };
+
+        if(btnClose) btnClose.addEventListener('click', closeSearch);
+
+        // Tutup layar jika tombol ESC ditekan
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && overlay.style.visibility === 'visible') {
+                closeSearch();
+            }
+        });
+    });
+</script>            
+    <main>
+        
+    
+    <button id="sidebar-toggle"
+        class="fixed top-4 left-4 z-[60] bg-[#1e293b] text-white p-3 rounded-full shadow-xl hover:bg-[#ff5e15] transition-all hover:scale-105 border border-white/10">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+    </button>
+
+    
+    <div id="sidebar-overlay"
+        class="fixed inset-0 bg-black/60 z-[65] hidden opacity-0 transition-opacity duration-300 backdrop-blur-sm"></div>
+
+    
+    <div id="sidebar-menu"
+        class="fixed top-0 left-0 h-full w-72 bg-white z-[70] transform -translate-x-full transition-transform duration-300 ease-in-out shadow-2xl flex flex-col">
+        <div class="p-6 bg-[#0b0f19] flex justify-between items-center border-b border-[#ff5e15]">
+            
+            <button id="sidebar-close" class="text-gray-400 hover:text-[#ff5e15] transition-colors">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        
+        <div class="p-6 flex flex-col gap-6 overflow-y-auto">
+            <a href="index.html"
+                class="text-gray-800 font-bold hover:text-[#ff5e15] text-lg flex items-center gap-3 transition-colors">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                Beranda
+            </a>
+            <div class="border-t border-gray-100 my-2"></div>
+            <a href="alat-numerator.html"
+                class="text-gray-800 font-bold hover:text-[#ff5e15] text-lg flex items-center gap-3 transition-colors">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                Alat Numerator
+            </a>
+            <a href="alat-cetak-foto.html"
+                class="text-gray-800 font-bold hover:text-[#ff5e15] text-lg flex items-center gap-3 transition-colors">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                Alat Cetak Foto
+            </a>
+            <a href="kalkulator-huruf.html"
+                class="text-gray-800 font-bold hover:text-[#ff5e15] text-lg flex items-center gap-3 transition-colors">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                    </path>
+                </svg>
+                Kalkulator Huruf 3D
+            </a>
+            <div class="border-t border-gray-100 my-2"></div>
+            <a href="https://wa.me/6287855604896"
+                class="mt-4 w-full bg-[#ff5e15] hover:bg-[#e54b0c] text-white font-bold py-3 rounded-lg shadow-md transition-colors flex items-center justify-center gap-2">
+                Hubungi Admin
+            </a>
+        </div>
+    </div>
+
+    <div class="calc-wrapper">
+        <div id="canvas-wrapper">
+            <div id="canvas-container"></div>
+            <div
+                class="absolute top-4 right-4 bg-white/40 text-white backdrop-blur-md p-2 rounded-lg shadow-lg text-[10px] border border-white/30 select-none">
+                <div class="font-bold text-yellow-300 mb-1">INTERAKSI:</div>
+                <ul class="space-y-1 drop-shadow-md">
+                    <li class="block md:hidden">👆 Putar (Geser)</li>
+                    <li class="block md:hidden">✌️ Pindah (2 Jari)</li>
+                    <li class="block md:hidden">🤏 Zoom (Cubit)</li>
+                    <li class="hidden md:block">🖱️ Klik Kiri: Putar</li>
+                    <li class="hidden md:block">🖱️ Klik Kanan: Pindah</li>
+                    <li class="hidden md:block">🖱️ Scroll: Zoom</li>
+                </ul>
+            </div>
+            <div
+                class="absolute bottom-4 left-4 bg-white/40 text-white backdrop-blur-md px-3 py-2 rounded-lg border border-white/30 shadow-lg select-none max-w-[200px]">
+                <h2 class="text-xs font-bold text-yellow-300 border-b border-white/30 pb-1 mb-1 drop-shadow-md">SIMULASI 3D
+                </h2>
+                <p class="text-[10px] drop-shadow-md font-medium" id="font-preview-label">Visualisasi bentuk & warna.</p>
+            </div>
+        </div>
+
+        <div class="flex-grow bg-white relative z-10 shadow-[0_-10px_20px_rgba(0,0,0,0.05)] rounded-t-3xl -mt-6">
+            <div class="container mx-auto px-4 py-8">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+                    <div class="lg:col-span-2 space-y-8">
+                        <section class="bg-gray-50 p-4 md:p-6 rounded-xl border border-gray-200">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span
+                                    class="bg-[#ff5e15] text-white w-8 h-8 flex items-center justify-center rounded-full font-bold">1</span>
+                                <h3 class="text-lg font-bold text-gray-800">Desain Tulisan</h3>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Jenis Font</label>
+                                    <select id="font-select"
+                                        class="w-full p-3 border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-[#ff5e15] font-bold text-gray-700">
+                                        <option value="roboto">Roboto Condensed (Default)</option>
+                                        <option value="young">Young Serif (Klasik)</option>
+                                        <option value="sans">Google Sans Bold (Modern)</option>
+                                        <option value="reem">Reem Kufi (Unik)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Teks (Maks 30
+                                        Karakter)</label>
+                                    <input type="text" id="text-input" value="" maxlength="30"
+                                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#ff5e15] text-xl uppercase tracking-wide placeholder-gray-400 font-roboto"
+                                        placeholder="KETIK DI SINI...">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Tinggi (cm)</label>
+                                    <input type="number" id="height-input" value="30" min="20"
+                                        class="w-full p-3 border border-gray-300 rounded-lg">
+                                    <div
+                                        class="mt-2 bg-orange-100 text-[#ff5e15] px-2 py-1 md:px-3 md:py-2 rounded text-[10px] md:text-xs font-bold border border-orange-200 flex items-center gap-1 md:gap-2">
+                                        📏 Panjang: <span id="total-length-display">0 cm</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Tebal Samping (cm)</label>
+                                    <input type="range" id="depth-input" min="2" max="20" value="5"
+                                        class="w-full h-2 bg-gray-300 rounded-lg mt-3 accent-[#ff5e15]">
+                                    <div class="text-right text-xs font-bold text-gray-600" id="depth-display">5 cm</div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="bg-gray-50 p-4 md:p-6 rounded-xl border border-gray-200">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span
+                                    class="bg-[#ff5e15] text-white w-8 h-8 flex items-center justify-center rounded-full font-bold">2</span>
+                                <h3 class="text-lg font-bold text-gray-800">Pilihan Bahan</h3>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                <label class="cursor-pointer relative group">
+                                    <input type="radio" name="material" value="galvanis" class="radio-card sr-only" checked>
+                                    <div
+                                        class="border-2 border-gray-200 bg-white rounded-lg p-4 hover:border-orange-400 transition-all shadow-sm h-full">
+                                        <div class="font-bold text-gray-800 mb-1">Plat Galvanis</div>
+                                        <p class="text-xs text-gray-500 mb-2">Finishing Cat Duco (Warna-warni)</p>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer relative group">
+                                    <input type="radio" name="material" value="stainless_group" class="radio-card sr-only">
+                                    <div
+                                        class="border-2 border-gray-200 bg-white rounded-lg p-4 hover:border-orange-400 transition-all shadow-sm h-full">
+                                        <div class="font-bold text-gray-800 mb-1">Stainless / Akrilik</div>
+                                        <p class="text-xs text-gray-500 mb-2">Elegan & Premium</p>
+                                    </div>
+                                </label>
+                            </div>
+                            <div id="dynamic-options-panel" class="border-t border-gray-200 pt-4 mt-4"></div>
+                        </section>
+
+                        <section class="bg-gray-50 p-4 md:p-6 rounded-xl border border-gray-200">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span
+                                    class="bg-[#ff5e15] text-white w-8 h-8 flex items-center justify-center rounded-full font-bold">3</span>
+                                <h3 class="text-lg font-bold text-gray-800">Pemasangan</h3>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Lokasi Pemasangan</label>
+                                    <select id="location-select"
+                                        class="w-full p-3 border border-gray-300 rounded-lg bg-white">
+                                        <option value="jember">Area Dekat Toko (Free Ongkir)</option>
+                                        <option value="luar">Luar Kota (Transport Nego)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Ketinggian Pasang
+                                        (m)</label>
+                                    <input type="number" id="install-height" value="0" min="0"
+                                        class="w-full p-3 border border-gray-300 rounded-lg" placeholder="0">
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Teknik Pasang</label>
+                                <select id="install-method" class="w-full p-3 border border-gray-300 rounded-lg bg-white">
+                                    <option value="none">Tanpa Pasang (Material Saja)</option>
+                                    <option value="matras">Tempel Matras/Spon</option>
+                                    <option value="scrup">Scrup/Baut Bidangan Tak Rata</option>
+                                </select>
+                            </div>
+                            <div class="mb-4 p-4 border border-blue-200 rounded-lg bg-blue-50/50">
+                                <label class="flex items-center gap-3 cursor-pointer">
+                                    <input type="checkbox" id="timer-check"
+                                        class="w-5 h-5 rounded text-blue-600 focus:ring-blue-500">
+                                    <div>
+                                        <span class="font-bold text-gray-800 text-sm">Instalasi Panel Timer Otomatis</span>
+                                        <span class="block text-xs text-gray-500 mt-0.5">Box Panel 30x20 cm + Setting</span>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="border border-yellow-200 rounded-lg p-4 bg-yellow-50/50">
+                                <div class="flex items-center justify-between mb-3">
+                                    <label class="flex items-center gap-2 font-bold text-gray-800 cursor-pointer text-sm">
+                                        <input type="checkbox" id="lamp-check" class="w-5 h-5 rounded text-blue-600">
+                                        Tambah Lampu Sorot (Eksternal)
+                                    </label>
+                                    <span
+                                        class="text-[10px] bg-yellow-200 text-yellow-800 px-2 py-0.5 rounded font-bold uppercase tracking-wider">Opsional</span>
+                                </div>
+                                <div id="lamp-options" class="hidden space-y-4 pt-2 border-t border-yellow-200/50 mt-2">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="text-xs font-bold text-gray-600 block mb-1">Daya (Watt)</label>
+                                            <select id="lamp-watt"
+                                                class="w-full p-2 border border-gray-300 rounded text-sm bg-white">
+                                                <option value="10">10W (1m)</option>
+                                                <option value="20">20W (1.5m)</option>
+                                                <option value="30">30W (2m)</option>
+                                                <option value="40">40W (2.5m)</option>
+                                                <option value="50">50W (3m)</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="text-xs font-bold text-gray-600 block mb-1">Jumlah</label>
+                                            <input type="number" id="lamp-qty" value="2" min="1"
+                                                class="w-full p-2 border border-gray-300 rounded text-sm">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="text-xs font-bold text-gray-600 block mb-1">Warna Cahaya</label>
+                                        <div class="flex gap-4">
+                                            <label class="flex items-center gap-2 text-sm cursor-pointer">
+                                                <input type="radio" name="lamp-color" value="gold" checked>
+                                                <span class="w-3 h-3 rounded-full bg-yellow-500 block"></span> Warm
+                                            </label>
+                                            <label class="flex items-center gap-2 text-sm cursor-pointer">
+                                                <input type="radio" name="lamp-color" value="white">
+                                                <span
+                                                    class="w-3 h-3 rounded-full bg-white border border-gray-300 block"></span>
+                                                White
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div class="lg:col-span-1 hidden lg:block">
+                        <div class="bg-white rounded-xl shadow-xl border border-gray-200 sticky top-24 overflow-hidden">
+                            <div class="bg-[#1e2a58] text-white p-4 text-center">
+                                <h2 class="text-lg font-bold">Rincian Penawaran</h2>
+                                <p class="text-xs text-blue-200">Resmi dari ENKOPRINT</p>
+                            </div>
+                            <div class="p-6 space-y-4 text-sm text-gray-700">
+                                <div class="flex justify-between items-center pb-2 border-b border-gray-100">
+                                    <span class="text-gray-500">Huruf Timbul</span>
+                                    <div class="text-right">
+                                        <span class="block font-bold" id="bill-price-letter">Rp 0</span>
+                                        <span class="text-[10px] text-gray-400" id="bill-desc-letter">...</span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center pb-2 border-b border-gray-100"
+                                    id="bill-row-led" style="display: none;">
+                                    <span class="text-cyan-600 font-medium">Lampu Dalam (LED)</span>
+                                    <span class="font-bold text-cyan-700" id="bill-price-led">Rp 0</span>
+                                </div>
+                                <div class="flex justify-between items-center pb-2 border-b border-gray-100">
+                                    <span class="text-gray-500">Jasa Pasang</span>
+                                    <span class="font-medium" id="bill-price-install">Rp 0</span>
+                                </div>
+                                <div class="flex justify-between items-center pb-2 border-b border-gray-100">
+                                    <span class="text-gray-500">Charge Tinggi</span>
+                                    <div class="text-right">
+                                        <span class="block font-medium" id="bill-price-height">Rp 0</span>
+                                        <span class="text-[10px] text-gray-400" id="bill-desc-height">0m</span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center pb-2 border-b border-gray-100"
+                                    id="bill-row-timer" style="display: none;">
+                                    <span class="text-green-600 font-medium">Panel Timer</span>
+                                    <span class="font-bold text-green-700" id="bill-price-timer">Rp 0</span>
+                                </div>
+                                <div class="flex justify-between items-center pb-2 border-b border-gray-100">
+                                    <span class="text-gray-500">Lampu Sorot</span>
+                                    <span class="font-medium" id="bill-price-lamp">Rp 0</span>
+                                </div>
+                                <div class="flex justify-between items-center pt-2">
+                                    <span class="font-bold text-gray-800">Transport</span>
+                                    <div class="text-right">
+                                        <span class="block font-bold text-green-600" id="bill-transport">FREE</span>
+                                        <span class="text-[10px] text-gray-400" id="bill-desc-transport">Area Dekat Toko</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-gray-50 p-6 border-t border-gray-200">
+                                <span class="block text-xs text-gray-500 uppercase tracking-wider mb-1 text-center">Total
+                                    Estimasi</span>
+                                <span class="block text-3xl font-black text-[#1e2a58] text-center mb-4" id="grand-total">Rp
+                                    0</span>
+                                <button onclick="sendToWA()"
+                                    class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-lg shadow-md transition-colors flex items-center justify-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                                        viewBox="0 0 16 16">
+                                        <path
+                                            d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592z" />
+                                    </svg>
+                                    Konsultasi & Kirim Draf
+                                </button>
+                                <p class="text-[10px] text-center text-gray-400 mt-3 italic">
+                                    *Draf otomatis terkirim ke WA Admin untuk validasi.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mobile-bottom-bar">
+            <div>
+                <div class="text-[10px] text-gray-500 font-semibold uppercase">Estimasi Total</div>
+                <div class="text-xl font-black text-blue-800" id="mobile-grand-total">Rp 0</div>
+            </div>
+            <button onclick="sendToWA()"
+                class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded-full shadow-lg flex items-center gap-2 text-sm">
+                <span>Kirim WA</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- SIDEBAR LOGIC ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggleBtn = document.getElementById('sidebar-toggle');
+            const closeBtn = document.getElementById('sidebar-close');
+            const sidebar = document.getElementById('sidebar-menu');
+            const overlay = document.getElementById('sidebar-overlay');
+
+            function openSidebar() {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+            }
+
+            function closeSidebar() {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('opacity-0');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+
+            toggleBtn.addEventListener('click', openSidebar);
+            closeBtn.addEventListener('click', closeSidebar);
+            overlay.addEventListener('click', closeSidebar);
+        });
+
+        // ==========================================
+        // AREA PENGATURAN HARGA
+        // ==========================================
+        const PRICING = { galvanis: 15000, stainless: 20000, matras: 2000, scrup: 3000, heightChargePerMeter: 10000, timerPanel: 500000, ledInternal: 8000 };
+        const LAMP_PRICES = { 10: 150000, 20: 250000, 30: 300000, 40: 400000, 50: 500000 };
+
+        function createBrickTexture() {
+            const canvas = document.createElement('canvas'); canvas.width = 512; canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#b0b0b0'; ctx.fillRect(0, 0, 512, 512);
+            ctx.fillStyle = '#a65e4e';
+            const brickW = 60, brickH = 25, gap = 3;
+            for (let y = 0; y < 512; y += brickH + gap) {
+                const offset = (y / (brickH + gap)) % 2 === 0 ? 0 : brickW / 2;
+                for (let x = -brickW; x < 512; x += brickW + gap) {
+                    const tint = Math.random() * 20 - 10;
+                    ctx.filter = `brightness(${100 + tint}%)`;
+                    ctx.fillRect(x + offset, y, brickW, brickH);
+                    ctx.filter = 'none';
+                }
+            }
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.wrapS = THREE.RepeatWrapping; texture.wrapT = THREE.RepeatWrapping; texture.repeat.set(40, 10);
+            return texture;
+        }
+
+        const DUCO_COLORS = [
+            { id: 'duco-black', hex: '#1f2937', name: 'Hitam' }, { id: 'duco-white', hex: '#ffffff', name: 'Putih' },
+            { id: 'duco-red', hex: '#dc2626', name: 'Merah' }, { id: 'duco-green', hex: '#16a34a', name: 'Hijau' },
+            { id: 'duco-yellow', hex: '#fbbf24', name: 'Kuning' }, { id: 'duco-blue', hex: '#2563eb', name: 'Biru' }
+        ];
+        const STICKER_COLORS = [
+            { id: 'stick-white', hex: '#ffffff', name: 'Putih Susu (Polos)' }, { id: 'stick-red', hex: '#dc2626', name: 'Stiker Merah' },
+            { id: 'stick-green', hex: '#16a34a', name: 'Stiker Hijau' }, { id: 'stick-blue', hex: '#2563eb', name: 'Stiker Biru' },
+            { id: 'stick-yellow', hex: '#fbbf24', name: 'Stiker Kuning' }
+        ];
+        const SUB_OPTS = [
+            { id: 'opt-akrilik', name: 'Akrilik Putih Susu' }, { id: 'opt-stainless', name: 'Stainless (Silver)' }, { id: 'opt-kuningan', name: 'Kuningan (Gold)' }
+        ];
+
+        let appState = { mainMaterial: 'galvanis', subMaterial: null, colorHex: DUCO_COLORS[0].hex, useInternalLed: false };
+        const panelOptions = document.getElementById('dynamic-options-panel');
+
+        function renderOptions() {
+            panelOptions.innerHTML = '';
+            if (appState.mainMaterial === 'galvanis') {
+                const label = document.createElement('label'); label.className = "block text-sm font-semibold text-gray-700 mb-2"; label.innerText = "Pilihan Warna Cat Duco (Visual)"; panelOptions.appendChild(label);
+                const divColors = document.createElement('div'); divColors.className = "flex gap-2 flex-wrap";
+                DUCO_COLORS.forEach(c => {
+                    const btn = document.createElement('button');
+                    btn.className = `w-8 h-8 rounded-full border-2 border-gray-300 shadow-sm transition-transform hover:scale-110 ${appState.colorHex === c.hex ? 'ring-2 ring-blue-500 ring-offset-2' : ''}`;
+                    btn.style.backgroundColor = c.hex; btn.title = c.name;
+                    btn.onclick = () => { appState.colorHex = c.hex; renderOptions(); updateVisuals(); };
+                    divColors.appendChild(btn);
+                });
+                panelOptions.appendChild(divColors);
+                appState.useInternalLed = false;
+                const timerCheck = document.getElementById('timer-check'); if (timerCheck) timerCheck.disabled = false;
+            } else {
+                const label = document.createElement('label'); label.className = "block text-sm font-semibold text-gray-700 mb-2"; label.innerText = "Jenis Material Detail"; panelOptions.appendChild(label);
+                const divSub = document.createElement('div'); divSub.className = "flex flex-wrap gap-2 mb-4";
+                if (!appState.subMaterial) appState.subMaterial = 'opt-akrilik';
+                SUB_OPTS.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = `sub-option-btn px-4 py-2 text-sm border rounded-lg transition-colors ${appState.subMaterial === opt.id ? 'active' : 'bg-white text-gray-700 hover:bg-gray-50'}`;
+                    btn.innerText = opt.name;
+                    btn.onclick = () => {
+                        appState.subMaterial = opt.id;
+                        if (opt.id === 'opt-stainless') appState.colorHex = '#eeeeee'; else if (opt.id === 'opt-kuningan') appState.colorHex = '#ffd700'; else if (opt.id === 'opt-akrilik') appState.colorHex = '#ffffff';
+                        renderOptions(); updateVisuals();
+                    };
+                    divSub.appendChild(btn);
+                });
+                panelOptions.appendChild(divSub);
+
+                if (appState.subMaterial === 'opt-akrilik') {
+                    const labelStiker = document.createElement('label'); labelStiker.className = "block text-sm font-semibold text-gray-700 mb-2"; labelStiker.innerText = "Warna Stiker (Depan)"; panelOptions.appendChild(labelStiker);
+                    const divStick = document.createElement('div'); divStick.className = "flex gap-2 flex-wrap mb-4";
+                    STICKER_COLORS.forEach(c => {
+                        const btn = document.createElement('button');
+                        btn.className = `w-8 h-8 rounded-full border-2 border-gray-300 shadow-sm transition-transform hover:scale-110 ${appState.colorHex === c.hex ? 'ring-2 ring-blue-500 ring-offset-2' : ''}`;
+                        btn.style.backgroundColor = c.hex; btn.title = c.name;
+                        btn.onclick = () => { appState.colorHex = c.hex; renderOptions(); updateVisuals(); };
+                        divStick.appendChild(btn);
+                    });
+                    panelOptions.appendChild(divStick);
+
+                    const divLed = document.createElement('div'); divLed.className = "p-3 bg-cyan-50 border border-cyan-200 rounded-lg";
+                    divLed.innerHTML = `<label class="flex items-center gap-3 font-bold text-gray-800 cursor-pointer"><input type="checkbox" id="internal-led-check" class="w-5 h-5 rounded text-cyan-600 focus:ring-cyan-500" ${appState.useInternalLed ? 'checked' : ''}><div class="text-sm"><span>Pencahayaan Menyala dari Dalam</span><span class="block text-[10px] text-red-500 font-bold mt-0.5 uppercase">*Wajib Panel Timer</span></div></label>`;
+                    panelOptions.appendChild(divLed);
+
+                    setTimeout(() => {
+                        document.getElementById('internal-led-check').addEventListener('change', (e) => {
+                            appState.useInternalLed = e.target.checked;
+                            const timerCheck = document.getElementById('timer-check');
+                            if (appState.useInternalLed) { timerCheck.checked = true; timerCheck.disabled = true; } else { timerCheck.disabled = false; }
+                            updateVisuals();
+                        });
+                    }, 0);
+                } else {
+                    appState.useInternalLed = false;
+                    const timerCheck = document.getElementById('timer-check'); if (timerCheck) timerCheck.disabled = false;
+                }
+            }
+        }
+
+        let scene, camera, renderer, textGroup, controls, fontLoader, loadedFonts = {}, currentFontType = 'helvetiker';
+        let lampMeshes = [], spotLights = [];
+        const container = document.getElementById('canvas-container');
+        const FONT_MAP = {
+            'roboto': { url: 'https://threejs.org/examples/fonts/helvetiker_bold.typeface.json', scaleX: 0.8 },
+            'young': { url: 'https://threejs.org/examples/fonts/droid/droid_serif_bold.typeface.json', scaleX: 1 },
+            'sans': { url: 'https://threejs.org/examples/fonts/helvetiker_bold.typeface.json', scaleX: 1 },
+            'reem': { url: 'https://threejs.org/examples/fonts/optimer_bold.typeface.json', scaleX: 1 }
+        };
+
+        function init3D() {
+            scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x334155, 50, 4000);
+            camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 1, 8000); camera.position.set(0, 30, 200);
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            container.appendChild(renderer.domElement);
+            controls = new THREE.OrbitControls(camera, renderer.domElement); controls.enableDamping = true; controls.dampingFactor = 0.05; controls.maxDistance = 3000;
+
+            const wallGeo = new THREE.PlaneGeometry(8000, 2000); const brickTexture = createBrickTexture();
+            const wallMat = new THREE.MeshStandardMaterial({ map: brickTexture, roughness: 0.8, bumpMap: brickTexture, bumpScale: 0.5 });
+            const wall = new THREE.Mesh(wallGeo, wallMat); wall.position.z = -5; wall.receiveShadow = true; scene.add(wall);
+
+            const gridHelper = new THREE.GridHelper(8000, 200, 0x555555, 0x444444); gridHelper.position.y = -50; scene.add(gridHelper);
+            camera.add(new THREE.PointLight(0xffffff, 0.4)); scene.add(camera);
+            const dirLight = new THREE.DirectionalLight(0xffffff, 1.0); dirLight.position.set(50, 100, 100); dirLight.castShadow = true;
+            dirLight.shadow.mapSize.width = 4096; dirLight.shadow.mapSize.height = 4096; dirLight.shadow.camera.left = -2000; dirLight.shadow.camera.right = 2000; dirLight.shadow.camera.top = 1000; dirLight.shadow.camera.bottom = -1000; dirLight.shadow.bias = -0.0005;
+            scene.add(dirLight); scene.add(new THREE.AmbientLight(0xffffff, 0.4));
+
+            fontLoader = new THREE.FontLoader(); loadAndSetFont('roboto');
+            window.addEventListener('resize', () => { camera.aspect = container.clientWidth / container.clientHeight; camera.updateProjectionMatrix(); renderer.setSize(container.clientWidth, container.clientHeight); });
+
+            ['text-input', 'height-input', 'depth-input', 'lamp-qty', 'install-height'].forEach(id => document.getElementById(id).addEventListener('input', updateVisuals));
+            ['install-method', 'location-select', 'lamp-watt'].forEach(id => document.getElementById(id).addEventListener('change', updateVisuals));
+            document.querySelectorAll('input[name="material"]').forEach(el => el.addEventListener('change', (e) => {
+                appState.mainMaterial = e.target.value;
+                if (appState.mainMaterial === 'galvanis') { appState.colorHex = DUCO_COLORS[0].hex; const timerCheck = document.getElementById('timer-check'); if (timerCheck) timerCheck.disabled = false; }
+                else appState.subMaterial = 'opt-akrilik';
+                renderOptions(); updateVisuals();
+            }));
+            document.querySelectorAll('input[name="lamp-color"]').forEach(el => el.addEventListener('change', updateVisuals));
+            document.getElementById('lamp-check').addEventListener('change', (e) => { document.getElementById('lamp-options').classList.toggle('hidden', !e.target.checked); updateVisuals(); });
+            document.getElementById('timer-check').addEventListener('change', updateVisuals);
+            document.getElementById('font-select').addEventListener('change', (e) => {
+                const fontKey = e.target.value; const inputEl = document.getElementById('text-input');
+                inputEl.className = inputEl.className.replace(/font-\w+/g, '');
+                if (fontKey === 'roboto') inputEl.classList.add('font-roboto'); else if (fontKey === 'young') inputEl.classList.add('font-young'); else if (fontKey === 'sans') inputEl.classList.add('font-sans-bold'); else if (fontKey === 'reem') inputEl.classList.add('font-reem');
+                document.getElementById('font-preview-label').innerText = "Font Style: " + e.target.options[e.target.selectedIndex].text;
+                loadAndSetFont(fontKey);
+            });
+
+            renderOptions(); animate();
+        }
+
+        function loadAndSetFont(key) {
+            if (loadedFonts[key]) { window.loadedFont = loadedFonts[key]; window.currentScaleX = FONT_MAP[key].scaleX; updateVisuals(); }
+            else { fontLoader.load(FONT_MAP[key].url, (font) => { loadedFonts[key] = font; window.loadedFont = font; window.currentScaleX = FONT_MAP[key].scaleX; updateVisuals(); }); }
+        }
+
+        function sendToWA() {
+            const text = document.getElementById('text-input').value, height = document.getElementById('height-input').value, depth = document.getElementById('depth-input').value, mat = document.querySelector('input[name="material"]:checked').value, total = document.getElementById('grand-total').innerText, length = document.getElementById('total-length-display').innerText;
+            let detail = "", materialName = mat === 'galvanis' ? 'Galvanis (Cat Duco)' : 'Stainless/Akrilik';
+            if (mat === 'galvanis') { const colorObj = DUCO_COLORS.find(c => c.hex === appState.colorHex); detail = `Warna: ${colorObj ? colorObj.name : 'Custom'}`; }
+            else { const subObj = SUB_OPTS.find(s => s.id === appState.subMaterial); detail = `Tipe: ${subObj ? subObj.name : '-'}`; if (appState.subMaterial === 'opt-akrilik') { const stickObj = STICKER_COLORS.find(c => c.hex === appState.colorHex); detail += `, Stiker: ${stickObj ? stickObj.name : '-'}`; if (appState.useInternalLed) detail += " + LED INTERNAL"; } }
+            const fontText = document.getElementById('font-select').options[document.getElementById('font-select').selectedIndex].text, locText = document.getElementById('location-select').options[document.getElementById('location-select').selectedIndex].text, installMethodText = document.getElementById('install-method').options[document.getElementById('install-method').selectedIndex].text, installHeight = document.getElementById('install-height').value, useTimer = document.getElementById('timer-check').checked, useLamp = document.getElementById('lamp-check').checked;
+            let lampDetail = "Tidak"; if (useLamp) { lampDetail = `${document.getElementById('lamp-qty').value} Pcs x ${document.getElementById('lamp-watt').value}W (${document.querySelector('input[name="lamp-color"]:checked').value === 'gold' ? 'Warm' : 'White'})`; }
+            const msg = `Halo tim ENKOPRINT, bantu saya untuk pembuatan huruf timbul dengan rincian berikut:\n\n*--- DESAIN ---*\n• Teks: *${text}*\n• Font: ${fontText}\n• Tinggi: ${height} cm\n• Tebal: ${depth} cm\n• Estimasi Panjang: ${length}\n\n*--- MATERIAL ---*\n• Bahan Utama: ${materialName}\n• Spesifikasi: ${detail}\n\n*--- PEMASANGAN & ELEKTRIK ---*\n• Lokasi: ${locText}\n• Teknik Pasang: ${installMethodText}\n• Tinggi Pasang: ${installHeight} meter\n• Panel Timer: ${useTimer ? "Ya (Box Panel Timer Otomatis)" : "Tidak"}\n• Lampu Sorot: ${lampDetail}\n\n*--- ESTIMASI BIAYA ---*\n• Total Web: *${total}*\n\nMohon info fixnya. Terima kasih.`;
+            window.open(`https://wa.me/6287855604896?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function updateVisuals() {
+            const textStr = (document.getElementById('text-input').value).toUpperCase() || "", heightCm = parseFloat(document.getElementById('height-input').value) || 20, depthCm = parseFloat(document.getElementById('depth-input').value) || 5;
+            document.getElementById('depth-display').innerText = depthCm + " cm";
+            const installHeightM = parseFloat(document.getElementById('install-height').value) || 0, location = document.getElementById('location-select').value, useTimer = document.getElementById('timer-check').checked, charCount = textStr.replace(/\s/g, '').length, installType = document.getElementById('install-method').value;
+            const letterCost = heightCm * (appState.mainMaterial === 'galvanis' ? PRICING.galvanis : PRICING.stainless) * charCount, ledInternalCost = appState.useInternalLed ? heightCm * PRICING.ledInternal * charCount : 0, installCost = installType === 'matras' ? heightCm * PRICING.matras * charCount : (installType === 'scrup' ? heightCm * PRICING.scrup * charCount : 0), heightCharge = installHeightM * PRICING.heightChargePerMeter * charCount;
+            let lampCost = 0; if (document.getElementById('lamp-check').checked) { lampCost = (LAMP_PRICES[document.getElementById('lamp-watt').value] || 0) * (parseInt(document.getElementById('lamp-qty').value) || 0); }
+            const timerCost = useTimer ? PRICING.timerPanel : 0, total = letterCost + ledInternalCost + installCost + heightCharge + lampCost + timerCost, fmt = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(n);
+
+            document.getElementById('bill-price-letter').innerText = fmt(letterCost); document.getElementById('bill-desc-letter').innerText = `(${heightCm}cm x ${charCount} huruf)`; document.getElementById('bill-price-install').innerText = fmt(installCost); document.getElementById('bill-price-height').innerText = fmt(heightCharge); document.getElementById('bill-desc-height').innerText = `${installHeightM}m x ${charCount} hrf`; document.getElementById('bill-price-lamp').innerText = fmt(lampCost);
+            document.getElementById('bill-row-led').style.display = appState.useInternalLed ? 'flex' : 'none'; if (appState.useInternalLed) document.getElementById('bill-price-led').innerText = fmt(ledInternalCost);
+            document.getElementById('bill-row-timer').style.display = useTimer ? 'flex' : 'none'; if (useTimer) document.getElementById('bill-price-timer').innerText = fmt(timerCost);
+            if (location === 'jember') { document.getElementById('bill-transport').innerText = "FREE"; document.getElementById('bill-transport').className = "font-bold text-green-600"; document.getElementById('bill-desc-transport').innerText = "Area Dekat Toko"; } else { document.getElementById('bill-transport').innerText = "NEGO"; document.getElementById('bill-transport').className = "font-bold text-yellow-600"; document.getElementById('bill-desc-transport').innerText = "Hubungi Admin"; }
+            document.getElementById('grand-total').innerText = fmt(total); document.getElementById('mobile-grand-total').innerText = fmt(total);
+
+            if (!window.loadedFont) return;
+            if (textGroup) { scene.remove(textGroup); textGroup.children.forEach(c => { if (c.geometry) c.geometry.dispose(); if (c.material) { if (Array.isArray(c.material)) c.material.forEach(m => m.dispose()); else c.material.dispose(); } }); textGroup = null; }
+            textGroup = new THREE.Group(); scene.add(textGroup);
+            lampMeshes.forEach(m => scene.remove(m)); spotLights.forEach(l => { scene.remove(l); scene.remove(l.target); }); lampMeshes = []; spotLights = [];
+            if (textStr.trim() === "") { document.getElementById('total-length-display').innerText = "0 cm"; return; }
+
+            if ((appState.mainMaterial === 'galvanis') || (appState.mainMaterial === 'stainless_group' && appState.subMaterial !== 'opt-akrilik')) {
+                const shapes = window.loadedFont.generateShapes(textStr, heightCm);
+                const sideGeo = new THREE.ExtrudeGeometry(shapes, { depth: depthCm, bevelEnabled: false, curveSegments: 6, openEnded: true }), frontGeo = new THREE.ShapeGeometry(shapes, 6);
+                sideGeo.computeBoundingBox(); const rawWidth = sideGeo.boundingBox.max.x - sideGeo.boundingBox.min.x, centerOffset = -0.5 * rawWidth, centerY = -0.5 * (sideGeo.boundingBox.max.y - sideGeo.boundingBox.min.y);
+                sideGeo.translate(centerOffset, centerY, 0); frontGeo.translate(centerOffset, centerY, 0);
+                const realWidth = rawWidth * window.currentScaleX; document.getElementById('total-length-display').innerText = realWidth.toFixed(0) + " cm" + (realWidth > 100 ? ` (${(realWidth / 100).toFixed(2)} Meter)` : '');
+                let matColor, matRoughness, matMetalness, matShiny;
+                if (appState.mainMaterial === 'galvanis') { matColor = new THREE.Color(appState.colorHex); matRoughness = 0.6; matMetalness = 0.1; matShiny = false; } else if (appState.subMaterial === 'opt-stainless') { matColor = new THREE.Color(0xffffff); matRoughness = 0.2; matMetalness = 0.7; matShiny = true; } else { matColor = new THREE.Color(0xffd700); matRoughness = 0.2; matMetalness = 0.8; matShiny = true; }
+                let material = (matShiny && appState.subMaterial === 'opt-stainless') ? new THREE.MeshPhongMaterial({ color: 0xdddddd, specular: 0xffffff, shininess: 100, side: THREE.FrontSide }) : new THREE.MeshStandardMaterial({ color: matColor, roughness: matRoughness, metalness: matMetalness, side: THREE.FrontSide });
+                const sideMesh = new THREE.Mesh(sideGeo, material), innerMesh = new THREE.Mesh(sideGeo, new THREE.MeshStandardMaterial({ color: 0x333333, roughness: 0.9, metalness: 0.1, side: THREE.BackSide })), frontMesh = new THREE.Mesh(frontGeo, material);
+                frontMesh.position.z = depthCm;[sideMesh, innerMesh, frontMesh].forEach(m => { m.scale.set(window.currentScaleX, 1, 1); m.castShadow = true; m.receiveShadow = true; textGroup.add(m); });
+            } else {
+                const geometry = new THREE.TextGeometry(textStr, { font: window.loadedFont, size: heightCm, height: depthCm, curveSegments: 4, bevelEnabled: true, bevelThickness: 0.5, bevelSize: 0.2, bevelSegments: 3 });
+                geometry.center(); geometry.computeBoundingBox(); const rawWidth = geometry.boundingBox.max.x - geometry.boundingBox.min.x, realWidth = rawWidth * window.currentScaleX; document.getElementById('total-length-display').innerText = realWidth.toFixed(0) + " cm" + (realWidth > 100 ? ` (${(realWidth / 100).toFixed(2)} Meter)` : '');
+                geometry.translate(0, -0.5 * (geometry.boundingBox.max.y - geometry.boundingBox.min.y), 0);
+                const mesh = new THREE.Mesh(geometry, [new THREE.MeshStandardMaterial({ color: new THREE.Color(appState.colorHex), roughness: 0.1, metalness: 0.0, emissive: appState.useInternalLed ? new THREE.Color(appState.colorHex) : 0x000000, emissiveIntensity: appState.useInternalLed ? 0.8 : 0 }), new THREE.MeshStandardMaterial({ color: new THREE.Color(0xffffff), roughness: 0.1, metalness: 0.0, emissive: appState.useInternalLed ? 0xffffff : 0x000000, emissiveIntensity: appState.useInternalLed ? 0.5 : 0 })]);
+                mesh.scale.set(window.currentScaleX, 1, 1); mesh.castShadow = true; mesh.receiveShadow = true; textGroup.add(mesh);
+            }
+
+            const textElevation = 15; textGroup.position.y = textElevation;
+            if (document.getElementById('lamp-check').checked) {
+                const qty = parseInt(document.getElementById('lamp-qty').value) || 1, watt = parseInt(document.getElementById('lamp-watt').value) || 10, lightColorHex = (document.querySelector('input[name="lamp-color"]:checked').value === 'gold') ? 0xffaa00 : 0xddeeff, spreadRadius = (100 + (watt - 10) * 5) / 2;
+                const tempGeo = new THREE.TextGeometry(textStr, { font: window.loadedFont, size: heightCm, height: 1 }); tempGeo.computeBoundingBox(); const tempWidth = (tempGeo.boundingBox.max.x - tempGeo.boundingBox.min.x) * window.currentScaleX; tempGeo.dispose();
+                const startX = -(tempWidth / 2), stepX = (qty > 1) ? tempWidth / (qty - 1) : 0, lampY = heightCm + 20 + textElevation, lampZ = 60;
+                for (let i = 0; i < qty; i++) {
+                    const xPos = (qty === 1) ? 0 : startX + (stepX * i), targetPos = new THREE.Vector3(xPos, (heightCm / 2) + textElevation, 0);
+                    const lampMesh = new THREE.Mesh(new THREE.CylinderGeometry(2, 4, 8, 16), new THREE.MeshStandardMaterial({ color: 0x222222, metalness: 0.8, roughness: 0.2 })); lampMesh.position.set(xPos, lampY, lampZ); lampMesh.lookAt(targetPos); lampMesh.rotateX(-Math.PI / 2); scene.add(lampMesh); lampMeshes.push(lampMesh);
+                    const beamGeo = new THREE.ConeGeometry(spreadRadius, 100, 32, 1, true); beamGeo.translate(0, -50, 0); beamGeo.rotateX(-Math.PI / 2); const beamMesh = new THREE.Mesh(beamGeo, new THREE.MeshBasicMaterial({ color: lightColorHex, transparent: true, opacity: 0.1, side: THREE.DoubleSide, depthWrite: false })); beamMesh.position.copy(lampMesh.position); beamMesh.lookAt(targetPos); scene.add(beamMesh); lampMeshes.push(beamMesh);
+                    const spotLight = new THREE.SpotLight(lightColorHex, 1.5); spotLight.position.set(xPos, lampY, lampZ); spotLight.angle = 2 * Math.atan(spreadRadius / 100); spotLight.penumbra = 0.5; spotLight.decay = 2; spotLight.distance = 400; spotLight.castShadow = true; spotLight.target.position.copy(targetPos); scene.add(spotLight); scene.add(spotLight.target); spotLights.push(spotLight);
+                }
+            }
+        }
+
+        function animate() { requestAnimationFrame(animate); controls.update(); renderer.render(scene, camera); }
+        window.onload = init3D;
+    </script>
+    </main>
+
+                        <section class="bridging-section">
+    <div class="bridging-container">
+        <h2 class="bridging-title">Menjembatani antara Bisnis dan Customer</h2>
+        <p class="bridging-subtitle">Kami menawarkan pekerjaan berkualitas tinggi dengan waktu penyelesaian yang cepat sejak awal.</p>
+        <a href="https://wa.me/6287855604896?text=Halo%20ENKOPRINT,%20saya%20tertarik%20dengan%20layanan%20Anda" target="_blank" class="btn-wa-orange">
+            WhatsApp Sekarang &rarr;
+        </a>
+    </div>
+</section>
+
+
+
+
+<section class="footer-promo-banner">
+    <div class="promo-container">
+        <h2 class="promo-text"></h2>
+        <a href="https://wa.me/6287855604896" target="_blank" class="btn-promo-dark">
+            Pesan Sekarang 
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+    </div>
+</section>
+
+
+<footer class="site-footer-main">
+    <div class="footer-container">
+        
+        <div class="footer-top-row">
+            <div class="f-brand">
+                
+                
+            </div>
+            
+            <div class="f-contact-item">
+                <div class="f-icon">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                </div>
+                <div class="f-text">
+                    <strong>Alamat</strong>
+                    <p>Jl. Raya Dlemer, Kwanyar, Bangkalan</p>
+                </div>
+            </div>
+            
+            <div class="f-contact-item">
+                <div class="f-icon">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                </div>
+                <div class="f-text">
+                    <strong>Hubungi Kami</strong>
+                    <p>+62 878-5560-4896</p>
+                </div>
+            </div>
+        </div>
+
+        <hr class="footer-divider">
+
+        <div class="footer-widgets-row">
+            
+            <div class="f-widget">
+                <h4 class="f-title">Tentang</h4>
+                <p class="f-desc">Media Sosial Kami :</p>
+                <div class="f-socials">
+                    <a href="https://www.facebook.com/share/1E59HzXEfN/" target="_blank"></a>
+                    <a href="https://maps.app.goo.gl/ewB8p28PH7GnFRfo7" target="_blank"></a>
+                    <a href="https://www.instagram.com/enko_print" target="_blank"></a>
+                    <a href="https://www.tiktok.com/@enkoprint01" target="_blank"></a>
+                </div>
+            </div>
+
+            <div class="f-widget">
+                <h4 class="f-title">Produk Cetak</h4>
+                <ul class="f-links">
+                    <li><a href="kalkulator-huruf.html#"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg> Banner</a></li>
+                    <li><a href="kalkulator-huruf.html#"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg> Buku Custom</a></li>
+                    <li><a href="cetak-cepat.html"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg> Kalender</a></li>
+                    <li class="footer-city-links" style="padding-left: 18px; font-size: 13px; line-height: 1.8; color: #94a3b8; list-style: none;">
+                        <a href="cetak-cepat.html" style="color: #94a3b8; text-decoration: none; transition: 0.2s;" onmouseover="this.style.color='#ea580c'" onmouseout="this.style.color='#94a3b8'">Bangkalan</a><span style="color: #475569; margin: 0 6px;">·</span>
+                        <a href="cetak-cepat.html" style="color: #94a3b8; text-decoration: none; transition: 0.2s;" onmouseover="this.style.color='#ea580c'" onmouseout="this.style.color='#94a3b8'">Situbondo</a><span style="color: #475569; margin: 0 6px;">·</span>
+                        <a href="cetak-cepat.html" style="color: #94a3b8; text-decoration: none; transition: 0.2s;" onmouseover="this.style.color='#ea580c'" onmouseout="this.style.color='#94a3b8'">Banyuwangi</a><span style="color: #475569; margin: 0 6px;">·</span>
+                        <a href="cetak-cepat.html" style="color: #94a3b8; text-decoration: none; transition: 0.2s;" onmouseover="this.style.color='#ea580c'" onmouseout="this.style.color='#94a3b8'">Probolinggo</a><span style="color: #475569; margin: 0 6px;">·</span>
+                        <a href="cetak-cepat.html" style="color: #94a3b8; text-decoration: none; transition: 0.2s;" onmouseover="this.style.color='#ea580c'" onmouseout="this.style.color='#94a3b8'">Lumajang</a><span style="color: #475569; margin: 0 6px;">·</span>
+                        <a href="cetak-cepat.html" style="color: #94a3b8; text-decoration: none; transition: 0.2s;" onmouseover="this.style.color='#ea580c'" onmouseout="this.style.color='#94a3b8'">Bondowoso</a><span style="color: #475569; margin: 0 6px;">·</span>
+                        <a href="cetak-cepat.html" style="color: #94a3b8; text-decoration: none; transition: 0.2s;" onmouseover="this.style.color='#ea580c'" onmouseout="this.style.color='#94a3b8'">Pasuruan</a>
+                    </li>
+                    <li><a href="kalkulator-huruf.html#"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg> Sertifikat</a></li>
+                    <li><a href="kalkulator-huruf.html#"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg> Stiker</a></li>
+                </ul>
+            </div>
+
+            <div class="f-widget">
+                <h4 class="f-title">Produk Bengkel</h4>
+                <ul class="f-links">
+                    <li><a href="kalkulator-huruf.html#"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg> Neon Sign</a></li>
+                    <li><a href="index.html#layanan"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg> Mesin Sangrai</a></li>
+                    <li><a href="kalkulator-huruf.html#"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg> Tong Pembakaran</a></li>
+                    <li><a href="kalkulator-huruf.html#"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg> Plang Nama</a></li>
+                    <li><a href="kalkulator-huruf.html#"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg> Pylon Sign</a></li>
+                </ul>
+            </div>
+
+            <div class="f-widget">
+                <h4 style="color: #ffffff; margin-bottom: 20px;">Artikel Terbaru</h4>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    
+                                        <li style="margin-bottom: 12px; display: flex; gap: 10px; align-items: flex-start;">
+                        <span style="color: #ea580c; font-weight: bold;">></span>
+                        <a href="index.html" style="color: #cbd5e1; text-decoration: none; font-size: 15px; transition: 0.2s;" onmouseover="this.style.color='#ea580c'" onmouseout="this.style.color='#cbd5e1'">
+                            Spesifikasi Lengkap Neon...
+                        </a>
+                    </li>
+                                        <li style="margin-bottom: 12px; display: flex; gap: 10px; align-items: flex-start;">
+                        <span style="color: #ea580c; font-weight: bold;">></span>
+                        <a href="index.html" style="color: #cbd5e1; text-decoration: none; font-size: 15px; transition: 0.2s;" onmouseover="this.style.color='#ea580c'" onmouseout="this.style.color='#cbd5e1'">
+                            Perkembangan Teknologi Mesin...
+                        </a>
+                    </li>
+                                        <li style="margin-bottom: 12px; display: flex; gap: 10px; align-items: flex-start;">
+                        <span style="color: #ea580c; font-weight: bold;">></span>
+                        <a href="index.html" style="color: #cbd5e1; text-decoration: none; font-size: 15px; transition: 0.2s;" onmouseover="this.style.color='#ea580c'" onmouseout="this.style.color='#cbd5e1'">
+                            Panduan Lengkap Cetak...
+                        </a>
+                    </li>
+                                        <li style="margin-bottom: 12px; display: flex; gap: 10px; align-items: flex-start;">
+                        <span style="color: #ea580c; font-weight: bold;">></span>
+                        <a href="index.html" style="color: #cbd5e1; text-decoration: none; font-size: 15px; transition: 0.2s;" onmouseover="this.style.color='#ea580c'" onmouseout="this.style.color='#cbd5e1'">
+                            Pusat Cetak Kalender...
+                        </a>
+                    </li>
+                                        <li style="margin-bottom: 12px; display: flex; gap: 10px; align-items: flex-start;">
+                        <span style="color: #ea580c; font-weight: bold;">></span>
+                        <a href="index.html" style="color: #cbd5e1; text-decoration: none; font-size: 15px; transition: 0.2s;" onmouseover="this.style.color='#ea580c'" onmouseout="this.style.color='#cbd5e1'">
+                            Full Branding Eksterior...
+                        </a>
+                    </li>
+                                    </ul>
+            </div>
+
+        </div>
+    </div>
+    
+    <div class="footer-copyright">
+        <div class="footer-container">
+            <p>&copy; Copyright 2010 - ENKOPRINT - Neon Box Huruf Timbul Neon Flex Plang nama Baliho Rombong Kontainer - All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        if(typeof Swiper !== 'undefined') {
+            new Swiper(".clientSwiper", {
+                slidesPerView: 2,
+                spaceBetween: 30,
+                loop: true,
+                speed: 3000,
+                autoplay: { delay: 0, disableOnInteraction: false },
+                breakpoints: {
+                    640: { slidesPerView: 3, spaceBetween: 40 },
+                    992: { slidesPerView: 4, spaceBetween: 50 },
+                    1200: { slidesPerView: 5, spaceBetween: 60 }
+                }
+            });
+        }
+    });
+</script>            
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.2 });
+            const elementsToObserve = document.querySelectorAll('.promo-split__text, .observe-left');
+            elementsToObserve.forEach(el => observer.observe(el));
+        });
+    </script>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelectorAll('a[href*="whatsapp.com"], a[href*="wa.me"]').forEach(link => {
+                link.addEventListener('click', function() {
+                    fetch('/log-wa-click?source=' + encodeURIComponent(window.location.href));
+                });
+            });
+        });
+    </script>
+    
+</body>
+</html>
