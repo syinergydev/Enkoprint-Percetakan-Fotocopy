@@ -216,3 +216,8 @@ details p{margin:14px 0 0;color:#475569}
 .pbox b{color:var(--ink)}
 .pbox span{color:#4a5676;font-size:.92rem}
 .pbox em{font-style:normal;font-weight:700;color:var(--ink);white-space:nowrap}
+
+/* ===== galeri produk ===== */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:32px}
+.gallery figure{margin:0;background:var(--soft);border-radius:var(--radius);overflow:hidden;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center}
+.gallery img{width:100%;height:100%;object-fit:contain}
