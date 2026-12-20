@@ -228,3 +228,21 @@ summary{cursor:pointer;font-family:'Montserrat',sans-serif;font-weight:700;list-
 .note{font-size:.88rem;color:var(--muted);margin-top:8px}
 @media (max-width:640px){.row2{grid-template-columns:1fr}}
 @media (max-width:900px){.burger{display:block}}
+
+/* ===== burger SVG (garis lurus) & alat baru ===== */
+.burger{display:none;width:48px;height:48px;border:0;background:none;cursor:pointer;padding:0;align-items:center;justify-content:center}
+.burger svg{width:26px;height:26px;stroke:#fff;stroke-width:2;stroke-linecap:round;fill:none;overflow:visible}
+.burger path{transition:transform .35s var(--ease),opacity .25s;transform-box:view-box;transform-origin:12px 12px}
+.nav.menu-open .burger .l1{transform:translateY(4.5px) rotate(45deg)}
+.nav.menu-open .burger .l2{opacity:0}
+.nav.menu-open .burger .l3{transform:translateY(-4.5px) rotate(-45deg)}
+@media (max-width:900px){.burger{display:flex}}
+.num-wrap{background:var(--soft);border-radius:var(--radius);padding:18px;overflow:auto}
+.num-sheet{display:grid;gap:10px;background:#fff;padding:14px;border-radius:6px;min-height:120px}
+.num-portrait{grid-template-columns:repeat(4,1fr)}
+.num-landscape{grid-template-columns:repeat(6,1fr)}
+.num-item{border:1.5px solid var(--navy);padding:14px 4px;text-align:center;font-family:'Montserrat',sans-serif;font-weight:700;color:var(--navy);font-size:1.1rem}
+.num-sheet.b .num-item{font-weight:900}
+.num-sheet.s .num-item{font-style:italic}
+.ph-canvas{width:100%;height:auto;background:#fff;border-radius:4px;display:block}
+@media (max-width:640px){.num-portrait{grid-template-columns:repeat(3,1fr)}.num-landscape{grid-template-columns:repeat(4,1fr)}}
