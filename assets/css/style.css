@@ -196,3 +196,35 @@ summary{cursor:pointer;font-family:'Montserrat',sans-serif;font-weight:700;list-
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
 }
+
+/* ===== revisi: hero foto 50:50, menu lurus, WhatsApp, form, kalkulator ===== */
+.hero h1{color:#fff}
+.hero h1 em{color:#fff}
+.page-hero{padding:calc(var(--nav-h) + clamp(40px,6vw,80px)) 0 clamp(56px,7vw,88px)}
+.page-hero .split{align-items:center}
+.page-hero .media{aspect-ratio:4/3;border-radius:var(--radius)}
+.page-hero h1{font-size:clamp(2rem,3.8vw,3.1rem)}
+.burger{display:none;width:48px;height:48px;border:0;background:none;cursor:pointer;padding:0}
+.burger span{position:static;display:block;width:24px;height:2px;margin:6px auto;background:#fff;border-radius:2px;transition:transform .35s var(--ease),opacity .25s}
+.nav.menu-open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.nav.menu-open .burger span:nth-child(2){opacity:0}
+.nav.menu-open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.wa-ico{width:18px;height:18px;fill:currentColor;vertical-align:-4px;margin-right:8px}
+.float-wa{display:inline-flex;align-items:center}
+.menu .nav-cta{display:inline-flex;align-items:center}
+
+/* form reservasi & kalkulator */
+.form{display:grid;gap:16px}
+.field{display:grid;gap:6px}
+.field label,.field .lbl{font-weight:600;font-size:.92rem;color:var(--navy)}
+.field input,.field select,.field textarea{font:inherit;font-size:1rem;padding:12px 14px;border:1.5px solid #cfd6e8;border-radius:var(--radius);background:#fff;color:var(--ink);width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid #ff7aa8;outline-offset:1px;border-color:var(--magenta)}
+.field textarea{min-height:110px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.calc-card{background:var(--soft);border-radius:var(--radius);padding:clamp(22px,3vw,34px)}
+.calc-out{background:#fff;border-radius:var(--radius);padding:18px 20px;border:1px solid var(--line);min-height:96px}
+.calc-out b{font-family:'Montserrat',sans-serif;font-size:1.5rem;color:var(--navy);display:block}
+.calc-out small{color:var(--muted);display:block;margin-top:6px}
+.note{font-size:.88rem;color:var(--muted);margin-top:8px}
+@media (max-width:640px){.row2{grid-template-columns:1fr}}
+@media (max-width:900px){.burger{display:block}}
